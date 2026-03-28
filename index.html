@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Report Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Weekly Report Generator</h1>
+    <div class="week-picker">
+      <button id="prev-week" aria-label="Previous week">&larr;</button>
+      <span id="week-label">Week of Mar 23, 2026</span>
+      <button id="next-week" aria-label="Next week">&rarr;</button>
+    </div>
+  </header>
+
+  <nav id="view-tabs" class="tab-bar">
+    <button class="tab-item active" data-view="daily-input">Daily Input</button>
+    <button class="tab-item" data-view="report">Weekly Report</button>
+  </nav>
+
+  <main>
+    <!-- Daily Input View -->
+    <section id="daily-input-view">
+      <nav id="day-tabs" class="tab-bar tab-bar--days">
+        <button class="tab-item active" data-day="monday">Mon</button>
+        <button class="tab-item" data-day="tuesday">Tue</button>
+        <button class="tab-item" data-day="wednesday">Wed</button>
+        <button class="tab-item" data-day="thursday">Thu</button>
+        <button class="tab-item" data-day="friday">Fri</button>
+      </nav>
+
+      <nav id="sub-tabs" class="tab-bar tab-bar--sub">
+        <button class="tab-item active" data-subtab="leads">Lead Activity</button>
+        <button class="tab-item" data-subtab="issues">Issues</button>
+        <button class="tab-item" data-subtab="sales">Sales &amp; Follow-up</button>
+        <button class="tab-item" data-subtab="priorities">Top 3 Priorities</button>
+      </nav>
+
+      <div id="sub-tab-content" class="form-container"></div>
+    </section>
+
+    <!-- Weekly Report View -->
+    <section id="report-view" class="hidden">
+      <div id="report-output"></div>
+      <div class="report-actions">
+        <button id="copy-report" class="btn btn--primary">Copy to Clipboard</button>
+        <button id="print-report" class="btn">Print Report</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
